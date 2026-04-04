@@ -1,6 +1,8 @@
-// Paste your UUIDs here
-key SMOKE_UUID = "df08c8d0-3016-bb55-c3f5-80023755eea7"; 
+// UUIDs
+// Custom Image UUID - Insert the UUID of the image requested by customer.
 key CUSTOM_UUID = "c4e26f23-4f62-be83-239e-9fdeb1a82a05";
+// Smoke UUID - No need to change, unless you want to create a different smoke type.
+key SMOKE_UUID = "df08c8d0-3016-bb55-c3f5-80023755eea7"; 
 
 integer gSmokeOn = TRUE;
 integer gTextOn = TRUE;
