@@ -26,7 +26,7 @@ updateSmoke(float start_alpha) {
     else if (gIntensity == "High") { start_alpha = 0.75; }
    
     float scale = 0.5;
-    vector accel = <0.0, 0.0, -0.006>; 
+    vector accel = <0.0, 0.0, -0.003>; 
    
     llParticleSystem([
         PSYS_PART_FLAGS,            PSYS_PART_INTERP_COLOR_MASK | PSYS_PART_INTERP_SCALE_MASK | PSYS_PART_EMISSIVE_MASK,
@@ -56,7 +56,7 @@ updateText(float start_alpha) {
     if (!gTextOn || !gSmokeOn) { llLinkParticleSystem(LINK_ALL_CHILDREN, []); return; }
    
     float scale = 0.5;
-    vector accel = <0.0, 0.0, -0.005>; 
+    vector accel = <0.0, 0.0, -0.006>; 
    
     llLinkParticleSystem(LINK_ALL_CHILDREN, [
         PSYS_PART_FLAGS,            PSYS_PART_INTERP_COLOR_MASK | PSYS_PART_INTERP_SCALE_MASK | PSYS_PART_EMISSIVE_MASK,
