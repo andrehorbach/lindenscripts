@@ -21,7 +21,12 @@ updateAll() {
 }
 
 updateSmoke(float start_alpha) {
-    if (!gSmokeOn) { llParticleSystem([]); return; }
+    // ONLY checks gSmokeOn. If FALSE, it clears particles from the main prim.
+    if (!gSmokeOn) { 
+        llParticleSystem([]); 
+        return; 
+    }
+    
     if (gIntensity == "Low") { start_alpha = 0.25; }
     else if (gIntensity == "High") { start_alpha = 0.75; }
    
@@ -30,7 +35,6 @@ updateSmoke(float start_alpha) {
    
     llParticleSystem([
         PSYS_PART_FLAGS,            PSYS_PART_INTERP_COLOR_MASK | PSYS_PART_INTERP_SCALE_MASK | PSYS_PART_EMISSIVE_MASK,
-        // REMOVED DUPLICATE EMISSIVE MASK HERE
         PSYS_SRC_PATTERN,           PSYS_SRC_PATTERN_ANGLE_CONE,
         PSYS_SRC_ANGLE_BEGIN,       0.00, 
         PSYS_SRC_ANGLE_END,         0.00,
@@ -53,14 +57,17 @@ updateSmoke(float start_alpha) {
 }
 
 updateText(float start_alpha) {
-    if (!gTextOn || !gSmokeOn) { llLinkParticleSystem(LINK_ALL_CHILDREN, []); return; }
+    // REMOVED the !gSmokeOn check. Now text only cares about gTextOn.
+    if (!gTextOn) { 
+        llLinkParticleSystem(LINK_ALL_CHILDREN, []); 
+        return; 
+    }
    
     float scale = 0.5;
     vector accel = <0.0, 0.0, -0.006>; 
    
     llLinkParticleSystem(LINK_ALL_CHILDREN, [
         PSYS_PART_FLAGS,            PSYS_PART_INTERP_COLOR_MASK | PSYS_PART_INTERP_SCALE_MASK | PSYS_PART_EMISSIVE_MASK,
-        // REMOVED DUPLICATE EMISSIVE MASK HERE
         PSYS_SRC_PATTERN,           PSYS_SRC_PATTERN_ANGLE_CONE,
         PSYS_SRC_ANGLE_BEGIN,       0.00, 
         PSYS_SRC_ANGLE_END,         0.00,
